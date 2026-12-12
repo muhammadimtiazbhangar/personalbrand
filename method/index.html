@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT risk assessment method</title>
+<meta name="claude:search" content="A scroll-driven walkthrough of an IEC 62443-3-2 OT cyber risk assessment method. As the reader scrolls, a pinned isometric gas processing plant changes to show six stages: site walkdown and scope, zones and conduits, attack scenarios and SL-T, countermeasures, residual risk sign-off and handover. Dark blue-cyan design with a red-orange accent; a sticky scrollytelling process section for a consultant portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a1f;--bg2:#0f1f25;--line:#1d323b;--ink:#eef3f5;--mut:#8a9ca4;--dim:#5e737c;--teal:#38c5e0;--or:#ff5a36;--blue:#4b8fe2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.tag{display:inline-block;position:relative;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--teal);padding:7px 11px}
+.tag{padding:0 0 0 16px}.tag::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--or)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{border-bottom:1px solid var(--line);padding:clamp(56px,10vh,110px) 0 48px}
+.intro h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:18px 0 14px}
+.intro p{color:var(--mut);max-width:60ch;margin:0}
+.hint{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--dim);font-size:14px}
+.hint i{width:18px;height:28px;border:1.5px solid var(--dim);border-radius:10px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:var(--or);border-radius:2px;animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+</style>
+<header class="intro">
+  <div class="wrap">
+    <span class="tag">OUR METHOD</span>
+    <h2>From site walkdown to signed-off risk</h2>
+    <p>Six stages, built on IEC 62443-3-2 and shaped by years inside live oil and gas plants. Scroll to follow an assessment from the first site visit to the handover meeting.</p>
+    <div class="hint"><i></i>Scroll to follow the six stages</div>
+  </div>
+</header>
+
+<style>
+.proc{position:relative;height:600vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:stretch}
+.frame{flex:1;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border-inline:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 auto;width:100%;max-width:1320px}
+.art{position:relative;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art svg{width:100%;height:100%;max-height:100%;display:block}
+.cap{position:absolute;left:24px;bottom:20px;right:24px;display:flex;gap:12px;align-items:baseline;font-size:13px;color:var(--dim)}
+.cap b{font:500 12px "JetBrains Mono",monospace;color:var(--or);font-weight:500}
+.cap span{transition:opacity .4s}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{flex:1 1 0;border-bottom:1px solid var(--line);position:relative;display:flex;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+.steps li:last-child{border-bottom:0}
+.steps li.on{flex-grow:2.2}
+.steps{--pl:clamp(20px,3vw,48px)}
+.rail{position:absolute;left:calc(var(--pl) + 15px);top:0;bottom:0;width:2px;background:var(--line)}
+.rail::after{content:"";position:absolute;left:0;top:0;width:100%;height:calc(var(--f,0)*100%);background:var(--or)}
+.steps li:first-child .rail{top:50%}.steps li:last-child .rail{bottom:50%}
+.steps button{all:unset;cursor:pointer;flex:1;display:grid;grid-template-columns:auto 1fr;column-gap:clamp(16px,2.4vw,40px);align-content:center;padding:14px var(--pl);position:relative;z-index:1}
+.steps button:focus-visible{outline:2px solid var(--or);outline-offset:-4px}
+.n{width:32px;text-align:center;font:500 14px/1 "JetBrains Mono",monospace;color:var(--dim);background:var(--bg);padding:8px 0;align-self:start;transition:color .4s}
+.on .n{color:var(--or)}.done .n{color:var(--mut)}
+.steps h3{font-size:clamp(19px,1.9vw,26px);line-height:1.2;color:var(--mut);transition:color .4s}
+.steps li.on h3,.steps button:hover h3{color:var(--ink)}
+.desc{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:0}
+.desc>div{overflow:hidden}
+.on .desc{grid-template-rows:1fr;opacity:1}
+.desc p{margin:12px 0 0;color:var(--mut);font-size:clamp(15px,1.2vw,17px);max-width:44ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.meta span{font-size:12.5px;line-height:1;padding:6px 9px;border:1px solid var(--line);border-radius:4px;color:#b7c5cc;background:var(--bg2)}
+.meta span.z{border-color:#5c2a1e;color:#ffad99;background:#24120d}
+
+.count{position:absolute;right:20px;top:18px;font:500 12px "JetBrains Mono",monospace;color:var(--dim)}
+.count b{color:var(--ink);font-weight:500}
+
+/* svg scene */
+.pl{fill:#0f2229;stroke:#2a6a7a;stroke-width:1}
+.b polygon{stroke:#2fa3bd;stroke-width:.9;stroke-linejoin:round;stroke-opacity:.85}
+.b .t{fill:#122d36}.b .l{fill:#0e232b}.b .r{fill:#0a1a20}
+.wd{fill:#0a1a1f;stroke:#2a7d90;stroke-width:.7}.wl{fill:var(--or);opacity:.9}
+.cb{fill:#0d2129;stroke:#2fa3bd;stroke-width:.9}.ct{fill:#132e37;stroke:#2fa3bd;stroke-width:.9}
+.band{fill:var(--or)}.seam{fill:none;stroke:#29697a;stroke-width:.7}
+.ln{stroke:#2fa3bd;stroke-width:.9;fill:none;stroke-linecap:round}
+.fn{stroke:#275f6e;stroke-width:.9;fill:none}
+.pipe{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pipe.u{stroke:#07141a;stroke-width:6}.pipe.t{stroke:#2fa3bd;stroke-width:2.2}.pipe.o{stroke:var(--or);stroke-width:2.4}
+.flame{fill:var(--or);transform-box:fill-box;transform-origin:50% 100%;animation:flk 1.3s ease-in-out infinite alternate}
+.flame.in{fill:#ffd0b8}
+@keyframes flk{0%{transform:scale(1,1)}50%{transform:scale(.88,1.12)}100%{transform:scale(1.06,.92)}}
+.lab{font:500 11px "JetBrains Mono",monospace;fill:#cfe2e8;letter-spacing:.04em}
+.lab.o{fill:#ffad99}
+.ly{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ly.on{opacity:1;transform:none}
+.bnd{fill:none;stroke:var(--or);stroke-width:2.2;stroke-dasharray:9 7;animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-32}}
+.ap{fill:var(--bg);stroke:var(--or);stroke-width:2}
+.zn polygon{stroke-width:1.3;stroke-linejoin:round}
+.zA polygon{fill:rgba(75,143,226,.13);stroke:#5d9ff0}.zA .t{fill:rgba(75,143,226,.2)}
+.zB polygon{fill:rgba(255,90,54,.11);stroke:#ff7a5c}.zB .t{fill:rgba(255,90,54,.17)}
+.zC polygon{fill:rgba(56,197,224,.12);stroke:#5cd6ee}.zC .t{fill:rgba(56,197,224,.18)}
+.cd{fill:none;stroke:var(--or);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:#ffd8cc;stroke-width:1.6;stroke-dasharray:3 14;stroke-linecap:round;animation:march 1s linear infinite}
+.pulse{fill:none;stroke:var(--or);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:.95}100%{transform:scale(1.8);opacity:0}}
+.stem{stroke:var(--or);stroke-width:1.4}
+.warn{fill:var(--or);stroke:#ffad99;stroke-width:1;stroke-linejoin:round}
+.wx{font:700 13px Inter,sans-serif;fill:#0b1a1f;text-anchor:middle}
+.glow{fill:var(--or);opacity:.18;filter:blur(6px)}
+.card{fill:rgba(15,40,40,.92);stroke:#38c5e0;stroke-width:1.1}
+.card.o{stroke:var(--or)}
+.ic{fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.t{stroke:var(--teal)}
+.txl{stroke:#2a7d90;stroke-width:2;stroke-linecap:round}
+.txl.o{stroke:var(--or)}
+.bars rect{fill:var(--teal)}
+.con{fill:none;stroke:var(--or);stroke-width:1.3;stroke-dasharray:4 4;animation:march 1.6s linear infinite}
+.dot{fill:var(--or)}
+.dotw{fill:#eef3f5}
+.float{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+@media (max-width:860px){
+  .proc{height:560vh}
+  .frame{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) minmax(0,1fr)}
+  .art{border-right:0;border-bottom:1px solid var(--line)}
+  .cap{left:16px;bottom:10px;font-size:12px}
+  .cap span{display:none}
+  .steps{--pl:14px}
+  .steps button{padding:8px var(--pl);column-gap:12px}
+  .n{font-size:12px;width:30px}
+  .steps li.on{flex-grow:4}
+  .desc p{font-size:14.5px;margin-top:6px}
+  .meta{margin-top:8px}.meta span{font-size:12px}
+  .count{top:10px;right:12px}
+}
+@media (max-width:860px) and (max-height:700px){.meta{display:none}}
+</style>
+<section class="proc" id="proc" aria-label="Assessment process, six steps">
+  <div class="pin">
+    <div class="frame">
+      <div class="art">
+        <svg id="scene" viewBox="-480 -265 960 790" role="img" aria-label="Isometric industrial plant illustrating the current assessment step"></svg>
+        <div class="count" aria-hidden="true"><b id="ci">01</b> / 06</div>
+        <div class="cap" aria-live="polite"><b id="cn">FIG. 01</b><span id="ct"></span></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.after{padding:72px 0 96px}
+.after h3{font-size:clamp(24px,2.6vw,32px);margin:16px 0 10px}
+.after p{color:var(--mut);max-width:62ch;margin:0}
+.ref{margin-top:22px;font-size:13px;color:var(--dim)}
+.ref a,.sig a{color:#a6e8f5}
+.sig{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+</style>
+<section class="after">
+  <div class="wrap">
+    <span class="tag">WHAT YOU KEEP</span>
+    <h3>Decisions your plant team can trace and defend</h3>
+    <p>Each accepted risk links back to its zone, the attack scenario behind it and the controls that reduced it, so an auditor, a new engineer or the next assessment can pick up exactly where this one ended.</p>
+    <p class="ref">Step mapping follows the zone and conduit requirements (ZCR 1–7) of <a href="https://www.isa.org/standard/isa-62443-3-2">ISA/IEC 62443-3-2</a>. Illustration, copy and code are original work.</p>
+    <p class="sig">Designed by Muhammad Imtiaz · <a href="https://muhammadimtiaz.com/">muhammadimtiaz.com</a> · First published 12 December 2026</p>
+  </div>
+</section>
+
+<script>
+{
+const STEPS=[
+ {t:"Site walkdown & scope",d:"We walk the site with your operators and engineers to fix the system boundary, every remote access path and vendor link, and the drawings we will work from.",z:"ZCR 1–2",o:["SuC boundary","Asset inventory","Initial risk"],cap:"Plant boundary with remote, vendor and WAN entry points"},
+ {t:"Zones & conduits",d:"We group assets by function and criticality, then map every conduit between them (firewalls, data diodes, jump hosts) so nothing crosses unseen.",z:"ZCR 3",o:["Zone & conduit drawing","Zone register"],cap:"Control, process and utility zones with their conduits"},
+ {t:"Attack scenarios & SL-T",d:"For each zone and conduit we build realistic attack scenarios, score them against your tolerable-risk matrix and set a target security level (SL-T).",z:"ZCR 4–5",o:["Attack scenarios","Risk register","SL-T per zone"],cap:"Attack scenarios pinned to the equipment they reach"},
+ {t:"Countermeasures",d:"We check what is really deployed, not only what the drawings say, then rank extra controls by risk reduction and outage impact.",z:"ZCR 5",o:["Control verification","Prioritised gap list"],cap:"Verified and proposed controls on each zone"},
+ {t:"Residual risk sign-off",d:"Residual risk goes into a register that operations, HSE and IT owners review and accept, with named owners and review dates.",z:"ZCR 5 · ZCR 7",o:["Residual risk register","Sign-off record"],cap:"Residual risk reviewed with plant stakeholders"},
+ {t:"Handover",d:"You receive the final report, the cybersecurity requirements specification (CRS) and editable registers, walked through with your team.",z:"ZCR 6–7",o:["Final report","CRS","Editable registers"],cap:"Report and registers traced back to plant equipment"}
+];
+const N=STEPS.length,pad=i=>String(i+1).padStart(2,"0");
+const list=document.getElementById("steps");
+list.innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-i="${i}" aria-controls="scene"><span class="n">${pad(i)}</span><h3>${s.t}</h3><div class="desc"><div><p>${s.d}</p><div class="meta"><span class="z">IEC 62443-3-2 · ${s.z}</span>${s.o.map(x=>`<span>${x}</span>`).join("")}</div></div></div></button><i class="rail"></i></li>`).join("");
+
+/* ---------- isometric helpers ---------- */
+const S=5,f=n=>Math.round(n*10)/10;
+const P=(x,y,z=0)=>[f((x-y)*.866*S),f((x+y)*.5*S-z*S)];
+const pts=a=>a.map(p=>p.join(",")).join(" ");
+const poly=(a,c="")=>`<polygon class="${c}" points="${pts(a)}"/>`;
+const line=(a,b,c="ln")=>`<line class="${c}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+const pl=(a,c)=>`<polyline class="${c}" points="${pts(a)}"/>`;
+const faces=(x,y,z,w,d,h)=>({
+  T:[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],
+  R:[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],
+  L:[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)]});
+const box=(x,y,z,w,d,h,c="b")=>{const F=faces(x,y,z,w,d,h);return `<g class="${c}">${poly(F.L,"l")}${poly(F.R,"r")}${poly(F.T,"t")}</g>`};
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+function winL(x,y,w,d,rows,cols,lit){let s="";const yy=y+d,cw=w/cols;rows.forEach(v=>{for(let c=0;c<cols;c++){const u=x+c*cw+cw*.28,ww=cw*.44;s+=poly([P(u,yy,v),P(u+ww,yy,v),P(u+ww,yy,v+1.9),P(u,yy,v+1.9)],rnd()<lit?"wl":"wd")}});return s}
+function winR(x,y,w,d,rows,cols,lit){let s="";const xx=x+w,cw=d/cols;rows.forEach(v=>{for(let c=0;c<cols;c++){const u=y+c*cw+cw*.28,ww=cw*.44;s+=poly([P(xx,u,v),P(xx,u+ww,v),P(xx,u+ww,v+1.9),P(xx,u,v+1.9)],rnd()<lit?"wl":"wd")}});return s}
+function bld(x,y,w,d,h,o={}){
+  let s=box(x,y,0,w,d,h);
+  if(o.wl)s+=winL(x,y,w,d,o.wl,o.cl||Math.round(w/4),o.lit??.35);
+  if(o.wr)s+=winR(x,y,w,d,o.wr,o.cr||Math.round(d/4),o.lit??.35);
+  if(o.door){const u=x+o.door,yy=y+d;s+=poly([P(u,yy,0),P(u+4,yy,0),P(u+4,yy,4.5),P(u,yy,4.5)],"wd");for(let k=1;k<5;k++)s+=line(P(u,yy,k*.9),P(u+4,yy,k*.9),"fn")}
+  (o.roof||[]).forEach(r=>s+=box(r[0],r[1],h,r[2],r[3],r[4]));
+  return {k:x+w/2+y+d/2,s};
+}
+function cyl(x,y,r,h,o={}){
+  const [cx,by]=P(x,y,o.z||0),ty=f(by-h*S),rx=f(1.2247*r*S),ry=f(.7071*r*S);
+  let s=`<path class="cb" d="M${f(cx-rx)} ${ty}V${by}A${rx} ${ry} 0 0 0 ${f(cx+rx)} ${by}V${ty}Z"/>`;
+  (o.seams||[]).forEach(a=>{const yy=f(by-a*S);s+=`<path class="seam" d="M${f(cx-rx)} ${yy}A${rx} ${ry} 0 0 0 ${f(cx+rx)} ${yy}"/>`});
+  (o.bands||[]).forEach(([a,b])=>{const y1=f(by-a*S),y2=f(by-b*S);s+=`<path class="band" d="M${f(cx-rx)} ${y1}A${rx} ${ry} 0 0 0 ${f(cx+rx)} ${y1}V${y2}A${rx} ${ry} 0 0 1 ${f(cx-rx)} ${y2}Z"/>`});
+  s+=`<ellipse class="ct" cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}"/>`;
+  if(o.rad){for(let k=0;k<4;k++){const a=k*Math.PI/4;s+=line([cx,ty],[f(cx+Math.cos(a)*rx*.9),f(ty+Math.sin(a)*ry*.9)],"seam")}s+=`<circle cx="${cx}" cy="${ty}" r="2.2" class="ct"/>`}
+  if(o.hole)s+=`<ellipse cx="${cx}" cy="${ty}" rx="${f(rx*.62)}" ry="${f(ry*.62)}" fill="#07141a" stroke="#2fa3bd" stroke-width=".8"/>`;
+  if(o.rings)o.rings.forEach(a=>{const yy=f(by-a*S);s+=`<path class="ct" d="M${f(cx-rx-2)} ${yy}A${rx+2} ${ry+1.2} 0 0 0 ${f(cx+rx+2)} ${yy}"/>`});
+  return {k:x+y,s};
+}
+function sph(x,y,r,leg){
+  const R=f(1.2247*r*S),[cx,cy]=P(x,y,r+leg);let s="";
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>s+=line(P(x+a*r*.55,y+b*r*.55,0),P(x+a*r*.55,y+b*r*.55,leg+r*.6)));
+  s+=`<circle class="cb" cx="${cx}" cy="${cy}" r="${R}"/><ellipse class="seam" cx="${cx}" cy="${cy}" rx="${R}" ry="${f(R*.577)}"/>`;
+  s+=line(P(x,y,2*r+leg),P(x,y,2*r+leg+2.4));
+  return {k:x+y,s};
+}
+function tower(x,y,H){
+  const b=3.2,t=.9,hw=z=>b+(t-b)*z/H,c=z=>{const h=hw(z);return[P(x-h,y-h,z),P(x+h,y-h,z),P(x+h,y+h,z),P(x-h,y+h,z)]};
+  let s="";const lv=[0,H*.2,H*.4,H*.58,H*.74,H*.88,H];
+  for(let k=0;k<4;k++)s+=line(c(0)[k],c(H)[k]);
+  lv.forEach(z=>s+=pl([...c(z),c(z)[0]],"ln"));
+  for(let i=0;i<lv.length-1;i++){const a=c(lv[i]),d=c(lv[i+1]);s+=line(a[1],d[2])+line(a[2],d[1])+line(a[3],d[2])+line(a[2],d[3])}
+  const [fx,fy]=P(x,y,H);
+  s+=`<g transform="translate(${fx} ${f(fy-1)})"><path class="flame" d="M0 0C-7-6-5-14 0-24C1-17 6-12 5-6 4-2 2 0 0 0Z"/><path class="flame in" d="M0 0C-3-3-2-8 0-12 2-8 3-3 0 0Z"/></g>`;
+  return {k:x+y+8,s};
+}
+const pipeD=a=>a.map(([x,y])=>P(x,y,1.2));
+const pipe=(a,c)=>pl(pipeD(a),"pipe u")+pl(pipeD(a),"pipe "+c);
+
+/* ---------- base scene ---------- */
+const objs=[
+ bld(8,8,24,16,11,{wl:[3,6.6],cl:7,wr:[3,6.6],cr:4,lit:.45,roof:[[11,10,5,4,1.6],[22,11,4,3,1.2]]}),
+ bld(8,62,14,12,7,{wl:[2.6],cl:4,wr:[2.6],cr:3,lit:.5}),
+ bld(14,84,7,6,4,{wl:[1.4],cl:2,lit:.6}),
+ bld(26,64,8,8,6,{roof:[[27.5,65.5,5,5,1]]}),
+ bld(38,80,18,12,8,{door:2,wl:[4.5],cl:4,lit:.5,roof:[[46,82,6,4,1.4]]}),
+ bld(58,72,20,14,8,{wl:[2.8,5.4],cl:6,wr:[3],cr:3,lit:.45,roof:[[61,74,6,4,1.4],[70,76,4,4,1.2]]}),
+ cyl(46,30,6.4,11,{rad:1,seams:[4,8]}),
+ hvessel(55,69,37.5,2.8,1.6),
+ hvessel(56,68,45.5,2.4,1.4),
+ ...[[86,68],[93,68],[86,77],[93,77],[89.5,86]].map(([x,y])=>wellhead(x,y)),
+ cyl(44,49,5.4,9,{rad:1,seams:[4.5]}),
+ cyl(37,15,2.3,42,{bands:[[28,31],[35,38]],hole:1,rings:[20]}),
+ cyl(56,14,2,27,{rings:[8,16,23],bands:[[24,25.2]]}),
+ cyl(66,20,1.6,21,{rings:[7,14]}),
+ cyl(74,13,1.4,15,{rings:[6,11]}),
+ sph(81,45,6,2.5),
+ tower(90,28,38)
+];
+// horizontal separator along x, on saddles
+function hvessel(x0,x1,y,r,zc){
+  const zz=zc+r,ring=x=>{const a=[];for(let k=0;k<24;k++){const t=k/24*Math.PI*2;a.push(P(x,y+r*Math.cos(t),zz+r*Math.sin(t)))}return a};
+  const all=[...ring(x0),...ring(x1)].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];for(const p of all){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of [...all].reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  const hull=[...lo.slice(0,-1),...up.slice(0,-1)];
+  let s="";[x0+2,x1-2].forEach(x=>s+=box(x-.8,y-r*.7,0,1.6,r*1.4,zc+.6));
+  s+=poly(hull,"cb")+poly(ring(x1),"ct");
+  s+=pl([P(x0+3,y,zz+r),P(x1-3,y,zz+r)],"seam");
+  s+=line(P(x0+5,y,zz+r),P(x0+5,y,zz+r+2.2))+line(P(x1-6,y,zz+r),P(x1-6,y,zz+r+1.6));
+  return {k:(x0+x1)/2+y,s};
+}
+// gas wellhead (christmas tree) on a small pad
+function wellhead(x,y){
+  let s=box(x-2.2,y-2.2,0,4.4,4.4,.5)+box(x-.7,y-.7,.5,1.4,1.4,2.2)+box(x-1.1,y-1.1,2.7,2.2,2.2,.9)+box(x-.5,y-.5,3.6,1,1,2);
+  const w=P(x+1.1,y+1.6,3.4);s+=`<ellipse cx="${w[0]}" cy="${w[1]}" rx="2.6" ry="1.5" fill="none" stroke="var(--or)" stroke-width="1.2"/>`;
+  s+=line(P(x+1.1,y,3.1),P(x+2.6,y,3.1));
+  return {k:x+y+.5,s};
+}
+// transformer insulators
+let ins="";for(let i=0;i<3;i++){const a=P(28.5+i*2,67,7),b=P(28.5+i*2,67,10);ins+=line(a,b)+`<circle class="ct" cx="${b[0]}" cy="${b[1]}" r="1.6"/>`}
+objs.push({k:30+68+1,s:ins});
+objs.sort((a,b)=>a.k-b.k);
+
+const fenceBack=[],fenceFront=[];const fz=2.6,e0=2.5,e1=97.5;
+for(let v=e0;v<=e1+.1;v+=6.5){fenceBack.push(line(P(v,e0,0),P(v,e0,fz),"fn"),line(P(e0,v,0),P(e0,v,fz),"fn"));fenceFront.push(line(P(v,e1,0),P(v,e1,fz),"fn"),line(P(e1,v,0),P(e1,v,fz),"fn"))}
+const railB=pl([P(e0,e1,fz),P(e0,e0,fz),P(e1,e0,fz)],"fn")+pl([P(e0,e1,fz*.5),P(e0,e0,fz*.5),P(e1,e0,fz*.5)],"fn");
+const railF=pl([P(e0,e1,fz),P(e1,e1,fz),P(e1,e0,fz)],"fn")+pl([P(e0,e1,fz*.5),P(e1,e1,fz*.5),P(e1,e0,fz*.5)],"fn");
+const lamps=[[6,40],[50,6],[97,60],[40,97],[97,97]].map(([x,y])=>{const a=P(x,y,0),b=P(x,y,5);return line(a,b)+`<circle cx="${b[0]}" cy="${b[1]}" r="2" fill="#c4f1fb"/><circle cx="${b[0]}" cy="${b[1]}" r="6" fill="#c4f1fb" opacity=".15"/>`}).join("");
+
+const plat=box(0,0,-2.4,100,100,2.4,"pl-g").replace(/<polygon class="(l|r|t)"/g,'<polygon class="pl"');
+const pipes=[
+ pipe([[32,20],[41,20],[41,28]],"t"),pipe([[52,30],[61,30],[61,35]],"t"),
+ pipe([[20,24],[20,58]],"t"),pipe([[86,66],[86,62],[72,62],[72,49]],"o"),pipe([[93,66],[93,62],[86,62]],"o"),pipe([[86,75],[82,75],[82,62]],"o"),pipe([[95,58],[95,32]],"t"),pipe([[66,26],[66,36]],"t"),
+ pipe([[24,40],[54,40],[54,60],[70,60],[70,72]],"o"),pipe([[34,66],[34,56],[48,56]],"o"),
+ pipe([[56,22],[56,34]],"o"),pipe([[69,41],[75,41]],"t"),pipe([[48,80],[48,64],[60,64]],"t")
+].join("");
+
+/* ---------- overlays ---------- */
+const T=(x,y,txt,c="lab")=>`<text class="${c}" x="${x}" y="${y}">${txt}</text>`;
+// 1 scope
+const bndPts=[[3,6],[30,6],[34,2],[97,2],[97,70],[93,74],[93,97],[3,97]];
+const ap=(x,y,label,dx,dy)=>{const p=P(x,y,.3);return `<circle class="ap" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="2.4"/><circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="9"/>`+T(p[0]+dx,p[1]+dy,label,"lab o")};
+const L1=`<polygon class="bnd" points="${pts(bndPts.map(([x,y])=>P(x,y,.3)))}"/>`+
+ ap(3,40,"REMOTE ACCESS",-112,22)+ap(64,2,"VENDOR LINK",10,-12)+ap(97,40,"SCADA WAN",12,8)+
+ T(P(3,97)[0]-60,P(3,97)[1]+30,"SYSTEM UNDER CONSIDERATION","lab o");
+// 2 zones
+const zone=(x,y,w,d,h,c)=>{const F=faces(x,y,0,w,d,h);return `<g class="zn ${c}">${poly(F.L,"l")}${poly(F.R,"r")}${poly(F.T,"t")}</g>`};
+const cond=(a)=>pl(a.map(([x,y,z])=>P(x,y,z)),"cd")+pl(a.map(([x,y,z])=>P(x,y,z)),"flow");
+const lbl=(x,y,z,t,c)=>{const p=P(x,y,z);return T(p[0],p[1],t,c)};
+const L2=zone(5,5,31,23,15,"zA")+zone(38,6,48,54,24,"zB")+zone(6,58,48,38,11,"zC")+
+ cond([[30,28,1.4],[30,40,1.4],[38,40,1.4]])+cond([[22,58,1.4],[22,48,1.4],[38,48,1.4]])+cond([[46,60,1.4],[46,70,1.4],[54,70,1.4],[54,60,1.4]])+
+ lbl(5,28,16.5,"Z1 · CONTROL","lab")+lbl(38,60,25,"Z2 · PROCESS","lab")+lbl(6,96,12.5,"Z3 · UTILITIES","lab")+
+ lbl(31,37,4,"C1","lab o")+lbl(24,50,4,"C2","lab o")+lbl(48,70,4,"C3","lab o");
+// 3 threats
+const thr=(x,y,z,i)=>{const [X,Y]=P(x,y,z);return `<g><ellipse class="glow" cx="${X}" cy="${Y}" rx="16" ry="8"/><ellipse class="pulse" style="animation-delay:${i*.35}s" cx="${X}" cy="${Y}" rx="15" ry="8"/>${line([X,Y],[X,Y-30],"stem")}<circle class="dot" cx="${X}" cy="${Y}" r="2.6"/><g class="float" style="animation-delay:${i*.4}s"><polygon class="warn" points="${X},${Y-58} ${X+12},${Y-36} ${X-12},${Y-36}"/><text class="wx" x="${X}" y="${Y-39.5}">!</text></g></g>`};
+const L3=[[20,16,11],[56,14,27],[62,37.5,7.2],[68,79,8],[30,68,10],[44,49,9],[89.5,77,5.6]].map((p,i)=>thr(...p,i)).join("")+
+ T(P(56,14,27)[0]+16,P(56,14,27)[1]-46,"SL-T 3","lab o")+T(P(20,16,11)[0]+16,P(20,16,11)[1]-46,"SL-T 2","lab o");
+// card helper (panel in the iso plane facing lower-left)
+const card=(x,y,z,lift,w,h,inner,c="card")=>{const [X,Y]=P(x,y,z);const X0=f(X-.433*w),Y0=f(Y-lift-h-.25*w);return `${line([X,Y],[X,Y-lift],"stem")}<circle class="dot" cx="${X}" cy="${Y}" r="2.4"/><g class="float"><g transform="matrix(.866 .5 0 1 ${X0} ${Y0})"><rect class="${c}" width="${w}" height="${h}" rx="3"/>${inner}</g></g>`};
+const shield=(w,h)=>`<g transform="translate(${w/2-11} ${h/2-13})"><path class="ic" d="M11 0L22 4.5V12C22 19.5 17 24 11 26 5 24 0 19.5 0 12V4.5Z"/><path class="ic" d="M6 13L10 17 16.5 9"/></g>`;
+const L4=card(20,16,11,26,34,40,shield(34,40)+`<line class="txl" x1="6" y1="34" x2="20" y2="34"/>`)+
+ card(56,14,27,16,32,38,shield(32,38))+card(62,37.5,7.2,38,32,38,shield(32,38))+card(68,79,8,30,32,38,shield(32,38))+
+ pipe([[24,40],[54,40],[54,60],[70,60],[70,72]],"t");
+// 5 residual
+const pnlA=(()=>{let s=`<line class="txl" x1="10" y1="10" x2="46" y2="10"/><line class="txl" x1="10" y1="17" x2="34" y2="17"/><g class="bars">`;[10,16,22,30].forEach((v,i)=>s+=`<rect x="${10+i*9}" y="${62-v}" width="6" height="${v}" rx="1"/>`);s+=`</g><circle cx="74" cy="38" r="13" class="ic t"/><path class="ic t" d="M68 38L72.5 42.5 80 33"/>`;return s})();
+const pnlB=`<line class="txl" x1="8" y1="10" x2="40" y2="10"/><line class="txl" x1="8" y1="16" x2="26" y2="16"/><path class="ic" d="M8 46C16 46 18 30 26 30S36 52 44 52 52 26 58 22"/><circle class="dot" cx="58" cy="22" r="3"/><path class="ic t" style="stroke-width:1.2;opacity:.6" d="M8 54C18 50 30 50 40 46S56 40 62 40"/>`;
+const pnlC=`<path class="ic" d="M14 8L25 28H3Z"/><line class="ic" x1="14" y1="15" x2="14" y2="21"/>${[12,20,28,36,44].map((y,i)=>`<line class="txl${i>1?" o":""}" x1="${i>1?30:32}" y1="${y}" x2="${i>1?52:56}" y2="${y}"/>`).join("")}<line class="txl" x1="6" y1="42" x2="22" y2="42"/><line class="txl" x1="6" y1="50" x2="18" y2="50"/>`;
+const L5=card(16,18,11,80,92,66,pnlA)+card(66,20,21,95,66,62,pnlB,"card o")+card(86,66,5.6,58,60,60,pnlC);
+// 6 report
+const doc=(dx,dy,w,h,inner,c="card")=>`<g transform="translate(${dx} ${dy})"><rect class="${c}" width="${w}" height="${h}" rx="3"/>${inner}</g>`;
+const docMain=`<line class="txl" x1="8" y1="9" x2="40" y2="9" style="stroke:#a6e8f5"/><rect x="8" y="16" width="30" height="24" rx="2" fill="#0a1a20" stroke="#2a7d90"/><path d="M12 36L18 28 23 33 28 24 34 36Z" fill="#2a7d90" opacity=".6"/><circle cx="56" cy="24" r="8" class="ic"/><path class="ic" d="M52 24L55 27 60.5 21"/>${[46,52,58,64,70].map(y=>`<line class="txl" x1="8" y1="${y}" x2="${y%12?60:44}" y2="${y}"/>`).join("")}`;
+const docChk=[12,26,40].map(y=>`<rect x="7" y="${y-5}" width="9" height="9" rx="1.5" fill="none" stroke="var(--or)" stroke-width="1.6"/><path class="ic" style="stroke-width:1.6" d="M9 ${y}L11 ${y+2} 14.5 ${y-2.5}"/><line class="txl" x1="22" y1="${y}" x2="42" y2="${y}"/>`).join("");
+const docBar=`<g class="bars">${[8,14,20,26].map((v,i)=>`<rect x="${7+i*8}" y="${36-v}" width="5" height="${v}" rx="1"/>`).join("")}</g>`;
+const SX=-275,SY=-245,SK=1.35,toS=(lx,ly)=>[f(SX+.866*SK*lx),f(SY+.5*SK*lx+SK*ly)];
+const stack=`<g transform="matrix(.866 .5 0 1 ${SX} ${SY}) scale(${SK})">${doc(14,-14,72,86,"","card")}${doc(7,-7,72,86,"","card")}${doc(0,0,72,86,docMain)}${doc(86,8,50,52,docChk,"card o")}${doc(92,66,44,42,docBar)}${doc(100,-24,36,30,`<line class="txl" x1="6" y1="10" x2="28" y2="10"/><line class="txl" x1="6" y1="17" x2="22" y2="17"/>`)}</g>`;
+const conn=[[[20,16,11],[20,86]],[[46,30,11],[52,86]],[[56,14,27],[104,60]],[[30,68,10],[104,108]],[[68,79,8],[128,108]]].map(([a,b])=>{const p=P(...a),t=toS(...b);return `<polyline class="con" points="${p[0]},${p[1]} ${p[0]},${f(t[1]+(p[1]-t[1])*.35)} ${t[0]},${t[1]}"/><circle class="dot" cx="${p[0]}" cy="${p[1]}" r="2.6"/><circle class="dotw" cx="${t[0]}" cy="${t[1]}" r="2.2"/>`}).join("");
+const L6=conn+`<g class="float">${stack}</g>`;
+
+const svg=document.getElementById("scene");
+svg.innerHTML=`<ellipse cx="0" cy="250" rx="470" ry="240" fill="#12303a" opacity=".22" filter="url(#bl)"/><defs><filter id="bl"><feGaussianBlur stdDeviation="40"/></filter></defs>`+
+ `<g id="base">${plat}${railB}${fenceBack.join("")}${pipes}${objs.map(o=>o.s).join("")}${railF}${fenceFront.join("")}${lamps}</g>`+
+ [L1,L2,L3,L4,L5,L6].map((l,i)=>`<g class="ly" data-i="${i}">${l}</g>`).join("");
+
+/* ---------- scroll driver ---------- */
+const proc=document.getElementById("proc"),items=[...list.children],layers=[...svg.querySelectorAll(".ly")];
+const ci=document.getElementById("ci"),cn=document.getElementById("cn"),ct=document.getElementById("ct");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur=-1,ticking=false;
+function set(i,lp){
+  if(i!==cur){
+    items.forEach((li,k)=>{li.classList.toggle("on",k===i);li.querySelector("button").setAttribute("aria-current",k===i?"step":"false")});
+    layers.forEach((g,k)=>g.classList.toggle("on",k===i));
+    ci.textContent=pad(i);cn.textContent="FIG. "+pad(i);ct.textContent=STEPS[i].cap;cur=i;
+  }
+  items.forEach((li,k)=>{li.classList.toggle("done",k<i);li.style.setProperty("--f",k<i?1:k===i?lp.toFixed(3):0)});
+}
+function span(){return Math.max(1,proc.offsetHeight-innerHeight)}
+function update(){ticking=false;const p=Math.min(Math.max(-proc.getBoundingClientRect().top/span(),0),.9999);const x=p*N,i=Math.floor(x);set(i,x-i)}
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);
+const go=i=>scrollTo({top:proc.offsetTop+(i+.12)/N*span(),behavior:reduce?"auto":"smooth"});
+list.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+list.addEventListener("keydown",e=>{if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();const n=Math.min(N-1,Math.max(0,cur+(e.key==="ArrowDown"?1:-1)));go(n);items[n].querySelector("button").focus({preventScroll:true})});
+update();
+}
+</script>
+</body>
+</html>
