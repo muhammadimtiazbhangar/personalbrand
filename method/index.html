@@ -121,13 +121,17 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spaci
   .steps{--pl:14px}
   .steps button{padding:8px var(--pl);column-gap:12px}
   .n{font-size:12px;width:30px}
-  .steps li.on{flex-grow:4}
+  .steps li.on{flex-grow:3}
   .meta{display:none}
+  .steps h3{font-size:17px!important}
+  .steps button{padding-block:6px!important}
+  .desc p{font-size:14px!important;margin-top:4px!important}
+  .head h1{font-size:22px}
   .desc p{font-size:14.5px;margin-top:6px}
   .meta{margin-top:8px}.meta span{font-size:12px}
   .count{top:10px;right:12px}
 }
-@media (max-width:860px) and (max-height:700px){.meta{display:none}}
+@media (max-width:860px) and (max-height:700px){.meta{display:none}.frame{grid-template-rows:minmax(0,34%) minmax(0,1fr)}.desc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 </style>
 <section class="proc" id="proc" aria-label="Assessment process, six steps">
   <div class="pin">
