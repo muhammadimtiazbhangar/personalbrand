@@ -22,27 +22,18 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spaci
 </head>
 <body>
 
-<style>
-.intro{border-bottom:1px solid var(--line);padding:clamp(56px,10vh,110px) 0 48px}
-.intro h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;margin:18px 0 14px}
-.intro p{color:var(--mut);max-width:60ch;margin:0}
-.hint{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--dim);font-size:14px}
-.hint i{width:18px;height:28px;border:1.5px solid var(--dim);border-radius:10px;position:relative}
-.hint i::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;background:var(--or);border-radius:2px;animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
-</style>
-<header class="intro">
-  <div class="wrap">
-    <span class="tag">OUR METHOD</span>
-    <h2>From site walkdown to signed-off risk</h2>
-    <p>Six stages, built on IEC 62443-3-2 and shaped by years inside live oil and gas plants. Scroll to follow an assessment from the first site visit to the handover meeting.</p>
-    <div class="hint"><i></i>Scroll to follow the six stages</div>
-  </div>
-</header>
 
 <style>
 .proc{position:relative;height:600vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:stretch}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}
+.head{width:100%;max-width:1320px;margin:0 auto;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,40px) clamp(12px,2vh,22px);border-inline:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px}
+.head h1{font-size:clamp(24px,2.7vw,38px);line-height:1.05;margin:8px 0 0}
+.head p{margin:0;color:var(--mut);font-size:15px;max-width:46ch}
+.frame{min-height:0;grid-template-rows:minmax(0,1fr)}
+.steps{overflow:hidden}
+
+@media (max-height:760px){.meta{display:none!important}.head p{font-size:14px}.steps h3{font-size:clamp(17px,1.6vw,21px)!important}.desc p{font-size:14.5px!important;margin-top:6px!important}.steps button{padding-block:8px!important}.steps li.on{flex-grow:2.4}.cap span{display:none}}
+@media (max-height:560px){.head p{display:none}.desc p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .frame{flex:1;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border-inline:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 auto;width:100%;max-width:1320px}
 .art{position:relative;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .art svg{width:100%;height:100%;max-height:100%;display:block}
@@ -122,7 +113,8 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spaci
 
 @media (max-width:860px){
   .proc{height:560vh}
-  .frame{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) minmax(0,1fr)}
+  .head p{display:none}.head{padding:12px 16px}
+  .frame{grid-template-columns:1fr;grid-template-rows:minmax(0,40%) minmax(0,1fr)}
   .art{border-right:0;border-bottom:1px solid var(--line)}
   .cap{left:16px;bottom:10px;font-size:12px}
   .cap span{display:none}
@@ -130,6 +122,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spaci
   .steps button{padding:8px var(--pl);column-gap:12px}
   .n{font-size:12px;width:30px}
   .steps li.on{flex-grow:4}
+  .meta{display:none}
   .desc p{font-size:14.5px;margin-top:6px}
   .meta{margin-top:8px}.meta span{font-size:12px}
   .count{top:10px;right:12px}
@@ -138,9 +131,13 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spaci
 </style>
 <section class="proc" id="proc" aria-label="Assessment process, six steps">
   <div class="pin">
+    <header class="head">
+      <div><span class="tag">OUR METHOD</span><h1>From site walkdown to signed-off risk</h1></div>
+      <p>Six stages built on IEC 62443-3-2 and shaped by years inside live oil and gas plants. Scroll to follow an assessment from first site visit to handover.</p>
+    </header>
     <div class="frame">
       <div class="art">
-        <svg id="scene" viewBox="-480 -265 960 790" role="img" aria-label="Isometric industrial plant illustrating the current assessment step"></svg>
+        <svg id="scene" viewBox="-470 -255 940 775" role="img" aria-label="Isometric industrial plant illustrating the current assessment step"></svg>
         <div class="count" aria-hidden="true"><b id="ci">01</b> / 06</div>
         <div class="cap" aria-live="polite"><b id="cn">FIG. 01</b><span id="ct"></span></div>
       </div>
